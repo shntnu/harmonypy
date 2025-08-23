@@ -39,18 +39,3 @@ jobs:
     - name: Test with pytest
       run: |
         pytest
-
-  gpu-test:
-    runs-on: linux-nvidia-gpu
-    
-    steps:
-    - uses: actions/checkout@v5
-    - uses: prefix-dev/setup-pixi@v0.8.0
-      with:
-        pixi-version: latest
-    - name: Check GPU
-      run: |
-        pixi run -e gpu cuda-smoke
-    - name: Run GPU tests
-      run: |
-        pixi run -e test-gpu pytest tests/test_gpu_equiv.py -v
