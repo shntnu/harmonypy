@@ -15,7 +15,7 @@ requires = ["hatchling"]
 
 [tool.pixi.workspace]
 channels = ["conda-forge"]
-platforms = ["osx-arm64"]
+platforms = ["osx-arm64", "linux-64"]
 
 [tool.pixi.pypi-dependencies]
 harmonypy = { path = ".", editable = true }
@@ -25,6 +25,7 @@ numpy = ">=2.3.2,<3"
 pandas = ">=2.3.2,<3"
 scipy = ">=1.16.1,<2"
 scikit-learn = ">=1.7.1,<2"
+pre-commit = ">=4.3.0,<5"
 
 [tool.pixi.feature.test.dependencies]
 pytest = "*"
@@ -47,3 +48,13 @@ gpu = ["gpu"]
 
 [tool.pixi.tasks]
 test = "pytest"
+cuda-smoke = """
+python -c "import sys; \
+import cupy as cp; \
+assert cp.cuda.runtime.getDeviceCount()>0, 'No CUDA device'; \
+x=cp.array([2.0], dtype=cp.float32); \
+y=cp.array([40.0], dtype=cp.float32); \
+z=float((x*y).sum().get()); \
+print('CUDA OK' if z==80.0 else 'CUDA FAILED'); \
+sys.exit(0 if z==80.0 else 1)"
+"""
