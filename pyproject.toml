@@ -4,7 +4,12 @@ authors = [
     { name = "John Arevalo", email = "johnarevalo@gmail.com" }
 ]
 description = "A data integration algorithm."
-dependencies = []
+dependencies = [
+    "numpy>=2.3.2,<3",
+    "pandas>=2.3.2,<3",
+    "scipy>=1.16.1,<2",
+    "scikit-learn>=1.7.1,<2"
+]
 name = "harmonypy"
 requires-python = ">= 3.11"
 version = "0.0.10"
@@ -21,11 +26,6 @@ platforms = ["osx-arm64", "linux-64"]
 harmonypy = { path = ".", editable = true }
 
 [tool.pixi.dependencies]
-numpy = ">=2.3.2,<3"
-pandas = ">=2.3.2,<3"
-scipy = ">=1.16.1,<2"
-scikit-learn = ">=1.7.1,<2"
-pre-commit = ">=4.3.0,<5"
 
 [tool.pixi.feature.test.dependencies]
 pytest = "*"
@@ -43,7 +43,7 @@ default = []
 # only installs pytest when you ask for the "test" env
 test = ["test"]
 
-# keep your GPU env separate…
+# keep your GPU env separate
 gpu = ["gpu"]
 
 test-gpu = ["test", "gpu"]
