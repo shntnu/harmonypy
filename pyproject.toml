@@ -1,46 +1,66 @@
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
-
 [project]
-name = "harmonypy"
-dynamic = ["version"]
-description = "A data integration algorithm."
-readme = "README.md"
-license = ""
-requires-python = ">=3.6"
 authors = [
-    { name = "Kamil Slowikowski", orcid = "0000-0002-2843-6370", email = "kslowikowski@gmail.com" },
-    { name = "John Arevalo", orcid = "0000-0002-1138-5036", email = "johnarevalo@gmail.com" }
+    { name = "Kamil Slowikowski", email = "kslowikowski@gmail.com" },
+    { name = "John Arevalo", email = "johnarevalo@gmail.com" }
 ]
-classifiers = [
-    "Development Status :: 3 - Alpha",
-    "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
-    "Natural Language :: English",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3",
-    "Topic :: Scientific/Engineering :: Bio-Informatics",
-]
+description = "A data integration algorithm."
 dependencies = [
-    "numpy",
-    "pandas",
-    "scikit-learn",
-    "scipy",
+    "numpy>=2.3.2,<3",
+    "pandas>=2.3.2,<3",
+    "scipy>=1.16.1,<2",
+    "scikit-learn>=1.7.1,<2"
 ]
+name = "harmonypy"
+requires-python = ">= 3.11"
+version = "0.0.10"
 
-[project.urls]
-Homepage = "https://github.com/slowkow/harmonypy"
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling"]
 
-[tool.hatch.version]
-path = "harmonypy/__init__.py"
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64"]
 
-[tool.hatch.build.targets.sdist]
-include = [
-    "/harmonypy",
-]
+[tool.pixi.pypi-dependencies]
+harmonypy = { path = ".", editable = true }
 
-[tool.hatch.envs.test]
-dependencies = [
-  "pytest"
-]
+[tool.pixi.dependencies]
+
+[tool.pixi.feature.test.dependencies]
+pytest = "*"
+flake8 = ">=7.3.0,<8"
+
+[tool.pixi.feature.gpu]
+platforms = ["linux-64", "win-64"]
+
+[tool.pixi.feature.gpu.dependencies]
+cupy = "*"
+
+[tool.pixi.environments]
+# base env uses only [tool.pixi.dependencies]
+default = []
+
+# only installs pytest when you ask for the "test" env
+test = ["test"]
+
+# keep your GPU env separate
+gpu = ["gpu"]
+
+test-gpu = ["test", "gpu"]
+
+[tool.pixi.tasks]
+test = "pytest"
+bench2 = "export OPENBLAS_NUM_THREADS=1 && python bench_speed.py 2"
+bench10 = "export OPENBLAS_NUM_THREADS=1 && python bench_speed.py 10"
+bench50 = "export OPENBLAS_NUM_THREADS=1 && python bench_speed.py 50"
+cuda-smoke = """
+python -c "import sys; \
+import cupy as cp; \
+assert cp.cuda.runtime.getDeviceCount()>0, 'No CUDA device'; \
+x=cp.array([2.0], dtype=cp.float32); \
+y=cp.array([40.0], dtype=cp.float32); \
+z=float((x*y).sum().get()); \
+print('CUDA OK' if z==80.0 else 'CUDA FAILED'); \
+sys.exit(0 if z==80.0 else 1)"
+"""
