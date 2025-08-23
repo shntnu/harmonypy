@@ -131,3 +131,7 @@ dmypy.json
 # Data files
 *.gz
 *.swp
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+.claude/settings.local.json
