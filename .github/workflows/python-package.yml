@@ -41,7 +41,7 @@ jobs:
         pytest
 
   gpu-test:
-    runs-on: linux-nvidia-gpu 
+    runs-on: linux-nvidia-gpu
     
     steps:
     - uses: actions/checkout@v5
