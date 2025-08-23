@@ -50,6 +50,9 @@ test-gpu = ["test", "gpu"]
 
 [tool.pixi.tasks]
 test = "pytest"
+bench2 = "export OPENBLAS_NUM_THREADS=1 && python bench_speed.py 2"
+bench10 = "export OPENBLAS_NUM_THREADS=1 && python bench_speed.py 10"
+bench50 = "export OPENBLAS_NUM_THREADS=1 && python bench_speed.py 50"
 cuda-smoke = """
 python -c "import sys; \
 import cupy as cp; \

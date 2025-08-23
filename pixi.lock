@@ -677,7 +677,7 @@ packages:
 - pypi: ./
   name: harmonypy
   version: 0.0.10
-  sha256: 2065f9b5e40c39f581f4a3bec73f403f24ae08e9adc166a62dbc4636b7475c70
+  sha256: 9fe2f147f887b22a236c5df87e16e921f935aa4a43a732e9e9d246efe07f42d9
   requires_python: '>=3.11'
   editable: true
 - conda: https://conda.anaconda.org/conda-forge/osx-arm64/icu-75.1-hfee45f7_0.conda
