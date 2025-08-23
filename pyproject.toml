@@ -46,6 +46,8 @@ test = ["test"]
 # keep your GPU env separate…
 gpu = ["gpu"]
 
+test-gpu = ["test", "gpu"]
+
 [tool.pixi.tasks]
 test = "pytest"
 cuda-smoke = """
