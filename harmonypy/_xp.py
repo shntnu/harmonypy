@@ -7,8 +7,13 @@ except Exception:
 
 def get_xp(use_cupy: bool):
     """Return the array module to use (numpy or cupy)."""
-    if use_cupy and (_cp is not None):
-        return _cp
+    if use_cupy:
+        if _cp is not None:
+            return _cp
+        else:
+            import logging
+            logger = logging.getLogger(__name__)
+            logger.warning("⚠️ CuPy requested but not available. Falling back to NumPy.")
     return _np
 
 def is_cupy(xp):
