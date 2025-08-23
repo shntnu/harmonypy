@@ -38,14 +38,14 @@ def run_harmony(
     vars_use,
     theta = None,
     lamb = None,
-    sigma = 0.1, 
+    sigma = 0.1,
     nclust = None,
     tau = 0,
-    block_size = 0.05, 
+    block_size = 0.05,
     max_iter_harmony = 10,
     max_iter_kmeans = 20,
     epsilon_cluster = 1e-5,
-    epsilon_harmony = 1e-4, 
+    epsilon_harmony = 1e-4,
     plot_convergence = False,
     verbose = True,
     reference_values = None,
@@ -76,7 +76,7 @@ def run_harmony(
         data_mat = data_mat.T
 
     assert data_mat.shape[1] == N, \
-       "data_mat and meta_data do not have the same number of cells" 
+       "data_mat and meta_data do not have the same number of cells"
 
     if nclust is None:
         nclust = np.min([np.round(N / 30.0), 100]).astype(int)
@@ -135,7 +135,7 @@ def run_harmony(
 class Harmony(object):
     def __init__(
             self, Z, Phi, Phi_moe, Pr_b, sigma,
-            theta, max_iter_harmony, max_iter_kmeans, 
+            theta, max_iter_harmony, max_iter_kmeans,
             epsilon_kmeans, epsilon_harmony, K, block_size,
             lamb, verbose, random_state=None, cluster_fn='kmeans'
     ):
