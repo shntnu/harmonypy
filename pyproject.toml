@@ -29,6 +29,7 @@ harmonypy = { path = ".", editable = true }
 
 [tool.pixi.feature.test.dependencies]
 pytest = "*"
+flake8 = ">=7.3.0,<8"
 
 [tool.pixi.feature.gpu]
 platforms = ["linux-64", "win-64"]
