@@ -41,8 +41,7 @@ jobs:
         pytest
 
   gpu-test:
-    runs-on: ubuntu-latest  # Change to GPU runner when available
-    # runs-on: linux-nvidia-gpu  # Uncomment when GPU runners are available
+    runs-on: linux-nvidia-gpu 
     
     steps:
     - uses: actions/checkout@v5
